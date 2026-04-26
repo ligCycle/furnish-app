@@ -1,4 +1,5 @@
 import { searchFurniture, CATEGORIES, ShoppingProduct } from '@/lib/serpapi'
+import { rerank } from '@/lib/rerank'
 import ProductCard from '@/components/ProductCard'
 import SearchFilters from '@/components/SearchFilters'
 import Link from 'next/link'
@@ -33,6 +34,11 @@ export default async function SearchPage({ searchParams }: Props) {
 
   try {
     result = await searchFurniture(query, { num, start, sortBy: sort, minPrice, maxPrice })
+
+    // Re-rank เฉพาะตอน sort = relevance พร้อมส่ง query เพื่อตรวจวัสดุ
+    if (sort === 'relevance') {
+      result.products = rerank(result.products, query)
+    }
   } catch (e) {
     error = 'ไม่สามารถโหลดสินค้าได้ กรุณาตรวจสอบ SERPAPI_KEY ใน .env.local'
   }

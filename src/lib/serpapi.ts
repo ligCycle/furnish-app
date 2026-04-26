@@ -40,8 +40,9 @@ export async function searchFurniture(
     api_key: process.env.SERPAPI_KEY || '',
     num: num.toString(),
     start: start.toString(),
-    gl: 'us',
-    hl: 'en',
+    gl: 'th',
+    hl: 'th',
+    google_domain: 'google.co.th'
   })
 
   if (minPrice) params.set('price_min', minPrice.toString())
