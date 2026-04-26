@@ -138,6 +138,8 @@ User คลิก "เพิ่มในรายการ"
 หน้า Recent อ่าน localStorage แสดงผล
 
 ## โครงสร้างไฟล์
+
+```
 src/
 ├── app/
 │   ├── page.tsx                  # Home page (Client Component)
@@ -160,14 +162,14 @@ src/
 │   ├── SearchFilters.tsx         # Price range filter
 │   └── AddToCartButton.tsx       # บันทึกสินค้าลง localStorage
 └── lib/
-├── serpapi.ts                # SerpApi integration + CATEGORIES
-├── bm25.ts                   # BM25 keyword ranking
-├── embedding.ts              # Gemini semantic ranking
-├── knn.ts                    # KNN similar products
-├── kmeans.ts                 # K-Means clustering
-├── rerank.ts                 # Re-ranking + Color/Material boost
-└── entityExtractor.ts        # Entity extraction + Intent classification
-
+    ├── serpapi.ts                # SerpApi integration + CATEGORIES
+    ├── bm25.ts                   # BM25 keyword ranking
+    ├── embedding.ts              # Gemini semantic ranking
+    ├── knn.ts                    # KNN similar products
+    ├── kmeans.ts                 # K-Means clustering
+    ├── rerank.ts                 # Re-ranking + Color/Material boost
+    └── entityExtractor.ts        # Entity extraction + Intent classification
+```
 ## Server vs Client Components
 
 | Component | ประเภท | เหตุผล |
